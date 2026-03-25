@@ -1,0 +1,520 @@
+{
+  "id": "5140295",
+  "name": "chat",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "45891700",
+      "name": "folder",
+      "font_class": "folder",
+      "unicode": "e667",
+      "unicode_decimal": 58983
+    },
+    {
+      "icon_id": "45891701",
+      "name": "exe",
+      "font_class": "exe",
+      "unicode": "e668",
+      "unicode_decimal": 58984
+    },
+    {
+      "icon_id": "45891702",
+      "name": "image",
+      "font_class": "image",
+      "unicode": "e669",
+      "unicode_decimal": 58985
+    },
+    {
+      "icon_id": "45891703",
+      "name": "file",
+      "font_class": "file",
+      "unicode": "e66a",
+      "unicode_decimal": 58986
+    },
+    {
+      "icon_id": "45891704",
+      "name": "music",
+      "font_class": "music",
+      "unicode": "e66b",
+      "unicode_decimal": 58987
+    },
+    {
+      "icon_id": "45891705",
+      "name": "ppt",
+      "font_class": "ppt",
+      "unicode": "e66d",
+      "unicode_decimal": 58989
+    },
+    {
+      "icon_id": "45891706",
+      "name": "rar",
+      "font_class": "rar",
+      "unicode": "e66e",
+      "unicode_decimal": 58990
+    },
+    {
+      "icon_id": "45891707",
+      "name": "video",
+      "font_class": "video",
+      "unicode": "e66f",
+      "unicode_decimal": 58991
+    },
+    {
+      "icon_id": "45891708",
+      "name": "pdf",
+      "font_class": "pdf",
+      "unicode": "e670",
+      "unicode_decimal": 58992
+    },
+    {
+      "icon_id": "45892431",
+      "name": "code",
+      "font_class": "code",
+      "unicode": "e671",
+      "unicode_decimal": 58993
+    },
+    {
+      "icon_id": "45892432",
+      "name": "ipa",
+      "font_class": "ipa",
+      "unicode": "e672",
+      "unicode_decimal": 58994
+    },
+    {
+      "icon_id": "45892433",
+      "name": "txt",
+      "font_class": "txt",
+      "unicode": "e673",
+      "unicode_decimal": 58995
+    },
+    {
+      "icon_id": "45892434",
+      "name": "apk",
+      "font_class": "apk",
+      "unicode": "e675",
+      "unicode_decimal": 58997
+    },
+    {
+      "icon_id": "45900668",
+      "name": "image-pic",
+      "font_class": "image-pic",
+      "unicode": "e676",
+      "unicode_decimal": 58998
+    },
+    {
+      "icon_id": "45900669",
+      "name": "image-jpeg",
+      "font_class": "image-jpeg",
+      "unicode": "e678",
+      "unicode_decimal": 59000
+    },
+    {
+      "icon_id": "45900670",
+      "name": "image-gif",
+      "font_class": "image-gif",
+      "unicode": "e679",
+      "unicode_decimal": 59001
+    },
+    {
+      "icon_id": "45900671",
+      "name": "image-PNG",
+      "font_class": "image-PNG",
+      "unicode": "e67a",
+      "unicode_decimal": 59002
+    },
+    {
+      "icon_id": "45900697",
+      "name": "ipa",
+      "font_class": "ipa1",
+      "unicode": "e67b",
+      "unicode_decimal": 59003
+    },
+    {
+      "icon_id": "45900698",
+      "name": "apk",
+      "font_class": "apk1",
+      "unicode": "e67c",
+      "unicode_decimal": 59004
+    },
+    {
+      "icon_id": "45900707",
+      "name": "js",
+      "font_class": "js",
+      "unicode": "e67d",
+      "unicode_decimal": 59005
+    },
+    {
+      "icon_id": "45900708",
+      "name": "css",
+      "font_class": "css",
+      "unicode": "e67e",
+      "unicode_decimal": 59006
+    },
+    {
+      "icon_id": "45900727",
+      "name": "mp3",
+      "font_class": "mp3",
+      "unicode": "e67f",
+      "unicode_decimal": 59007
+    },
+    {
+      "icon_id": "45900728",
+      "name": "mp4",
+      "font_class": "mp4",
+      "unicode": "e680",
+      "unicode_decimal": 59008
+    },
+    {
+      "icon_id": "45900729",
+      "name": "video",
+      "font_class": "video1",
+      "unicode": "e681",
+      "unicode_decimal": 59009
+    },
+    {
+      "icon_id": "45900876",
+      "name": "office-NUMBERS",
+      "font_class": "office-NUMBERS",
+      "unicode": "e682",
+      "unicode_decimal": 59010
+    },
+    {
+      "icon_id": "45900877",
+      "name": "office-els",
+      "font_class": "office-els",
+      "unicode": "e683",
+      "unicode_decimal": 59011
+    },
+    {
+      "icon_id": "45900878",
+      "name": "office-txt",
+      "font_class": "office-txt",
+      "unicode": "e684",
+      "unicode_decimal": 59012
+    },
+    {
+      "icon_id": "45900879",
+      "name": "office-ppt",
+      "font_class": "office-ppt",
+      "unicode": "e686",
+      "unicode_decimal": 59014
+    },
+    {
+      "icon_id": "45900880",
+      "name": "office-doc",
+      "font_class": "office-doc",
+      "unicode": "e687",
+      "unicode_decimal": 59015
+    },
+    {
+      "icon_id": "45900881",
+      "name": "office-pdf",
+      "font_class": "office-pdf",
+      "unicode": "e688",
+      "unicode_decimal": 59016
+    },
+    {
+      "icon_id": "45900888",
+      "name": "UNTITLED",
+      "font_class": "UNTITLED",
+      "unicode": "e689",
+      "unicode_decimal": 59017
+    },
+    {
+      "icon_id": "45900891",
+      "name": "rar",
+      "font_class": "rar1",
+      "unicode": "e68a",
+      "unicode_decimal": 59018
+    },
+    {
+      "icon_id": "45900892",
+      "name": "zip",
+      "font_class": "zip",
+      "unicode": "e68b",
+      "unicode_decimal": 59019
+    },
+    {
+      "icon_id": "834796",
+      "name": "off",
+      "font_class": "off",
+      "unicode": "e635",
+      "unicode_decimal": 58933
+    },
+    {
+      "icon_id": "10483922",
+      "name": "01_off",
+      "font_class": "_off",
+      "unicode": "e615",
+      "unicode_decimal": 58901
+    },
+    {
+      "icon_id": "12578898",
+      "name": "off",
+      "font_class": "off1",
+      "unicode": "e6d1",
+      "unicode_decimal": 59089
+    },
+    {
+      "icon_id": "11734519",
+      "name": "dark,夜间模式,黑夜模式,深色模式,暗黑模式",
+      "font_class": "dark",
+      "unicode": "e666",
+      "unicode_decimal": 58982
+    },
+    {
+      "icon_id": "13644424",
+      "name": "音量",
+      "font_class": "yinliang",
+      "unicode": "e60c",
+      "unicode_decimal": 58892
+    },
+    {
+      "icon_id": "42651189",
+      "name": "深色",
+      "font_class": "shense",
+      "unicode": "e959",
+      "unicode_decimal": 59737
+    },
+    {
+      "icon_id": "43331738",
+      "name": "smls icon_深色",
+      "font_class": "a-smlsicon_shense",
+      "unicode": "e618",
+      "unicode_decimal": 58904
+    },
+    {
+      "icon_id": "7239549",
+      "name": "setting",
+      "font_class": "setting",
+      "unicode": "e706",
+      "unicode_decimal": 59142
+    },
+    {
+      "icon_id": "9358745",
+      "name": "setting",
+      "font_class": "setting1",
+      "unicode": "e60b",
+      "unicode_decimal": 58891
+    },
+    {
+      "icon_id": "13743992",
+      "name": "setting",
+      "font_class": "setting2",
+      "unicode": "e690",
+      "unicode_decimal": 59024
+    },
+    {
+      "icon_id": "1311997",
+      "name": "视频",
+      "font_class": "shipin1",
+      "unicode": "e645",
+      "unicode_decimal": 58949
+    },
+    {
+      "icon_id": "1312009",
+      "name": "语音",
+      "font_class": "yuyin1",
+      "unicode": "e649",
+      "unicode_decimal": 58953
+    },
+    {
+      "icon_id": "2018142",
+      "name": "图片 ",
+      "font_class": "tupian1",
+      "unicode": "e607",
+      "unicode_decimal": 58887
+    },
+    {
+      "icon_id": "2742660",
+      "name": "视频",
+      "font_class": "shipin2",
+      "unicode": "e677",
+      "unicode_decimal": 58999
+    },
+    {
+      "icon_id": "3545516",
+      "name": "视频",
+      "font_class": "shipin3",
+      "unicode": "e608",
+      "unicode_decimal": 58888
+    },
+    {
+      "icon_id": "4510301",
+      "name": "语音2",
+      "font_class": "yuyin2",
+      "unicode": "e905",
+      "unicode_decimal": 59653
+    },
+    {
+      "icon_id": "6056169",
+      "name": "图片",
+      "font_class": "tupian2",
+      "unicode": "e674",
+      "unicode_decimal": 58996
+    },
+    {
+      "icon_id": "6570234",
+      "name": "文件",
+      "font_class": "wenjian2",
+      "unicode": "e61d",
+      "unicode_decimal": 58909
+    },
+    {
+      "icon_id": "6687960",
+      "name": "截屏",
+      "font_class": "jieping",
+      "unicode": "e609",
+      "unicode_decimal": 58889
+    },
+    {
+      "icon_id": "6712389",
+      "name": "截屏",
+      "font_class": "jieping1",
+      "unicode": "e60a",
+      "unicode_decimal": 58890
+    },
+    {
+      "icon_id": "10463853",
+      "name": "表情",
+      "font_class": "biaoqing",
+      "unicode": "e612",
+      "unicode_decimal": 58898
+    },
+    {
+      "icon_id": "11372711",
+      "name": "图片",
+      "font_class": "tupian3",
+      "unicode": "e8ba",
+      "unicode_decimal": 59578
+    },
+    {
+      "icon_id": "18170118",
+      "name": "相机,截图,截屏,拍照",
+      "font_class": "camera-full",
+      "unicode": "e967",
+      "unicode_decimal": 59751
+    },
+    {
+      "icon_id": "23977907",
+      "name": "面性截屏图标",
+      "font_class": "mianxingjiepingtubiao",
+      "unicode": "e66c",
+      "unicode_decimal": 58988
+    },
+    {
+      "icon_id": "34962013",
+      "name": "截屏",
+      "font_class": "jieping2",
+      "unicode": "e6a9",
+      "unicode_decimal": 59049
+    },
+    {
+      "icon_id": "36180279",
+      "name": "截屏 (1)",
+      "font_class": "a-jieping1",
+      "unicode": "ebf9",
+      "unicode_decimal": 60409
+    },
+    {
+      "icon_id": "1118",
+      "name": "文件",
+      "font_class": "wenjian",
+      "unicode": "e601",
+      "unicode_decimal": 58881
+    },
+    {
+      "icon_id": "1217",
+      "name": "尴尬",
+      "font_class": "ganga",
+      "unicode": "e602",
+      "unicode_decimal": 58882
+    },
+    {
+      "icon_id": "1220",
+      "name": "眨眼",
+      "font_class": "zhayan",
+      "unicode": "e603",
+      "unicode_decimal": 58883
+    },
+    {
+      "icon_id": "1225",
+      "name": "惊呆",
+      "font_class": "jingdai",
+      "unicode": "e604",
+      "unicode_decimal": 58884
+    },
+    {
+      "icon_id": "1283",
+      "name": "视频",
+      "font_class": "shipin",
+      "unicode": "e605",
+      "unicode_decimal": 58885
+    },
+    {
+      "icon_id": "1422",
+      "name": "裁剪",
+      "font_class": "caijian",
+      "unicode": "e606",
+      "unicode_decimal": 58886
+    },
+    {
+      "icon_id": "695193",
+      "name": "图片",
+      "font_class": "tupian",
+      "unicode": "e640",
+      "unicode_decimal": 58944
+    },
+    {
+      "icon_id": "993873",
+      "name": "语音",
+      "font_class": "yuyin",
+      "unicode": "e6e1",
+      "unicode_decimal": 59105
+    },
+    {
+      "icon_id": "1008561",
+      "name": "文件",
+      "font_class": "wenjian1",
+      "unicode": "e68f",
+      "unicode_decimal": 59023
+    },
+    {
+      "icon_id": "1304992",
+      "name": "Voice-2",
+      "font_class": "17yuyin-2",
+      "unicode": "e685",
+      "unicode_decimal": 59013
+    },
+    {
+      "icon_id": "7239512",
+      "name": "message",
+      "font_class": "message",
+      "unicode": "e6fd",
+      "unicode_decimal": 59133
+    },
+    {
+      "icon_id": "9512518",
+      "name": "通讯录",
+      "font_class": "contacts-fill",
+      "unicode": "e617",
+      "unicode_decimal": 58903
+    },
+    {
+      "icon_id": "20584612",
+      "name": "Contacts_Fill",
+      "font_class": "Contacts_Fill",
+      "unicode": "e600",
+      "unicode_decimal": 58880
+    },
+    {
+      "icon_id": "23502235",
+      "name": "Contact",
+      "font_class": "Contact",
+      "unicode": "e9d1",
+      "unicode_decimal": 59857
+    }
+  ]
+}

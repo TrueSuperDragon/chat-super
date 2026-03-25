@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseChat Contacts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/common.css">
+</head>
+<body>
+  <div class="desktop-frame">
+    <div class="desktop-app is-two-pane">
+      <nav class="rail">
+        <div class="rail__brand">CR</div>
+        <button class="icon-btn"><i class="fa-regular fa-comment-dots"></i></button>
+        <button class="icon-btn is-active"><i class="fa-regular fa-user-group"></i></button>
+        <button class="icon-btn"><i class="fa-regular fa-bookmark"></i></button>
+        <div class="rail__spacer"></div>
+        <button class="icon-btn"><i class="fa-regular fa-gear"></i></button>
+        <img class="rail__avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="用户头像">
+      </nav>
+      <main class="main-panel" style="grid-column:2 / 3;">
+        <header class="main-panel__header">
+          <div class="heading" style="font-size:18px;">联系人</div>
+          <div class="toolbar">
+            <button class="toolbar-btn"><i class="fa-regular fa-filter"></i></button>
+          </div>
+        </header>
+        <section class="messages" style="padding:24px;">
+          <div class="search" style="margin-top:0;"><i class="fa-regular fa-magnifying-glass"></i><input type="text" placeholder="搜索联系人..."></div>
+          <div class="message-col" style="gap:10px;margin-top:18px;">
+            <article class="list-item is-active">
+              <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Mino">
+              <div class="list-item__content">
+                <div class="name">Mino</div>
+                <div class="desc">策展人 · 可直接私聊</div>
+              </div>
+              <button class="action-btn" data-particles>发消息</button>
+            </article>
+            <article class="list-item">
+              <img class="avatar" src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=100&q=80" alt="Jun">
+              <div class="list-item__content">
+                <div class="name">Jun</div>
+                <div class="desc">声音采集者 · 常发语音</div>
+              </div>
+              <button class="ghost-pill">查看资料</button>
+            </article>
+            <article class="list-item">
+              <img class="avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80" alt="Leo">
+              <div class="list-item__content">
+                <div class="name">Leo</div>
+                <div class="desc">刚加入 · 还没有开始发言</div>
+              </div>
+              <button class="ghost-pill">邀请入聊</button>
+            </article>
+          </div>
+        </section>
+      </main>
+      <aside class="profile-panel">
+        <div class="profile-panel__header"><div class="name">产品说明锚点</div></div>
+        <div class="profile-panel__body">
+          <div class="anchor-box">
+            <ul>
+              <li>页面目标：促成成员之间的第一跳私聊。</li>
+              <li>主要任务：筛选联系人、发起私聊、查看资料。</li>
+              <li>关键入口：发消息按钮、资料入口、搜索框。</li>
+              <li>关联实体：Contact、User、Conversation。</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script src="../assets/js/particles.js"></script>
+</body>
+</html>

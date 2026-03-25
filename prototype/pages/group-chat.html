@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseChat Group Chat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/common.css">
+</head>
+<body>
+  <div class="desktop-frame">
+    <div class="desktop-app">
+      <nav class="rail">
+        <div class="rail__brand">CR</div>
+        <button class="icon-btn is-active"><i class="fa-regular fa-comment-dots"></i></button>
+        <button class="icon-btn"><i class="fa-regular fa-user-group"></i></button>
+        <button class="icon-btn"><i class="fa-regular fa-bookmark"></i></button>
+        <div class="rail__spacer"></div>
+        <button class="icon-btn"><i class="fa-regular fa-gear"></i></button>
+        <img class="rail__avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="用户头像">
+      </nav>
+      <aside class="sidebar">
+        <div class="sidebar__header"><h1 class="heading">消息</h1></div>
+        <div class="sidebar__body">
+          <div class="section-label">频道</div>
+          <div class="list">
+            <article class="list-item is-active">
+              <div class="avatar avatar--channel">#</div>
+              <div class="list-item__content">
+                <div class="list-item__row"><div class="name">Cinema After Dark</div><div class="time">活跃</div></div>
+                <div class="desc">今晚主题：分享最想偷走的一句台词</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </aside>
+      <main class="main-panel">
+        <header class="main-panel__header">
+          <div class="main-panel__header-user">
+            <div class="avatar avatar--channel">#</div>
+            <div>
+              <div class="name">Cinema After Dark</div>
+              <div class="status"><span class="status__dot"></span>37 位成员，8 人正在发言</div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <button class="toolbar-btn"><i class="fa-regular fa-flag"></i></button>
+            <button class="toolbar-btn"><i class="fa-regular fa-users-viewfinder"></i></button>
+          </div>
+        </header>
+        <section class="messages">
+          <div class="day-divider"><span>今晚话题</span></div>
+          <div class="message-col">
+            <div class="message-row">
+              <div class="avatar avatar--channel">M</div>
+              <div class="bubble-stack">
+                <div class="bubble">今晚主题不是“推荐好片”，是“分享最想偷走的一句台词”。</div>
+                <div class="bubble-meta">Mino · 21:13</div>
+              </div>
+            </div>
+            <div class="message-row is-self">
+              <div class="bubble-stack" style="align-items:end;">
+                <div class="bubble is-self">我先来：你在灯熄之后才开始发光。</div>
+                <div class="bubble-meta">21:14</div>
+              </div>
+            </div>
+            <div class="message-row">
+              <div class="avatar avatar--channel">J</div>
+              <div class="bubble-stack">
+                <div class="bubble">我丢了一条语音。</div>
+                <div class="bubble is-file">
+                  <div class="file-icon"><i class="fa-regular fa-waveform-lines"></i></div>
+                  <div style="flex:1;"><div class="name" style="font-size:13px;">voice-note-03</div><div class="meta">00:16</div></div>
+                </div>
+                <div class="bubble-meta">Jun · 21:16</div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="composer">
+          <textarea placeholder="把今晚最想说的一句扔进群里..."></textarea>
+          <div class="composer__bar">
+            <div class="composer__tools">
+              <button class="toolbar-btn"><i class="fa-regular fa-paperclip"></i></button>
+              <button class="toolbar-btn"><i class="fa-regular fa-face-smile"></i></button>
+            </div>
+            <div class="composer__tools">
+              <button class="toolbar-btn"><i class="fa-regular fa-microphone"></i></button>
+              <button class="send-btn" data-particles><i class="fa-regular fa-paper-plane"></i></button>
+            </div>
+          </div>
+        </section>
+      </main>
+      <aside class="profile-panel">
+        <div class="profile-panel__header"><div class="name">群资料</div></div>
+        <div class="profile-panel__body">
+          <div class="about-box">该群用于分享午夜电影、配乐与封面设计。群主具备基础治理权限，支持查看成员、举报与移除。</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script src="../assets/js/particles.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseChat Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/common.css">
+</head>
+<body>
+  <div class="desktop-frame">
+    <div class="desktop-app is-login">
+      <div class="login-shell">
+        <section class="login-hero">
+          <span class="eyebrow"><i class="fa-regular fa-sparkles"></i> 封闭社区准入</span>
+          <h1 class="display-title">进入 PulseChat，和同频的人马上聊起来。</h1>
+          <p class="body-copy">沿用示例稿的浅灰极简风格，把第一步做成干净、可信、低打扰的登录入口。首版采用邀请码或后台预置账号，先控制社区质量，再放大互动深度。</p>
+          <div class="invite-card" style="margin-top:24px;">
+            <div class="row-between">
+              <span class="meta">邀请码状态</span>
+              <span class="name" style="font-size:12px;">ACTIVE</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;margin-top:14px;">
+              <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Mino">
+              <div>
+                <div class="name">Cinema After Dark</div>
+                <div class="meta">来自策展人 Mino 的社群邀请</div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="login-panel">
+          <div class="heading" style="font-size:20px;">登录社区</div>
+          <p class="body-copy" style="margin-top:8px;">使用已分配的账号直接进入，不在这里处理开放注册。</p>
+          <div class="form-stack" style="margin-top:22px;">
+            <div>
+              <label class="meta" style="display:block;margin-bottom:6px;">用户名</label>
+              <input class="field" placeholder="mino_guest_07">
+            </div>
+            <div>
+              <label class="meta" style="display:block;margin-bottom:6px;">密码</label>
+              <input class="field" type="password" placeholder="••••••••">
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;">
+              <button class="ghost-pill">查看社区须知</button>
+              <button class="action-btn" data-particles>进入社区</button>
+            </div>
+          </div>
+          <div class="anchor-box" style="margin-top:28px;">
+            <div class="name" style="margin-bottom:8px;">产品说明锚点</div>
+            <ul>
+              <li>页面目标：完成封闭式账号进入，建立第一印象。</li>
+              <li>主要任务：输入账号密码、确认邀请状态、进入首页。</li>
+              <li>关键入口：登录按钮、社区须知。</li>
+              <li>关联实体：User、Auth Token。</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/js/particles.js"></script>
+</body>
+</html>
+

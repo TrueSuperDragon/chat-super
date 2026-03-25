@@ -1,0 +1,144 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ConversationType {
+  DIRECT
+  GROUP
+}
+
+enum MessageType {
+  TEXT
+  VOICE
+  SYSTEM
+}
+
+model User {
+  id             String               @id @default(cuid())
+  username       String               @unique
+  displayName    String
+  slogan         String?
+  passwordHash   String
+  avatarUrl      String?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  memberships    ConversationMember[]
+  sentMessages   Message[]            @relation("SentMessages")
+  readReceipts   MessageReadReceipt[]
+  contacts       Contact[]            @relation("ContactOwner")
+  reverseContact Contact[]            @relation("ContactTarget")
+  ownedGroups    Group[]              @relation("GroupOwner")
+  groupMembers   GroupMember[]
+}
+
+model Contact {
+  id        String   @id @default(cuid())
+  ownerId   String
+  targetId  String
+  alias     String?
+  createdAt DateTime @default(now())
+  owner     User     @relation("ContactOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  target    User     @relation("ContactTarget", fields: [targetId], references: [id], onDelete: Cascade)
+
+  @@unique([ownerId, targetId])
+}
+
+model Conversation {
+  id              String               @id @default(cuid())
+  type            ConversationType
+  title           String?
+  avatarUrl       String?
+  latestMessageId String?
+  sequence        Int                  @default(0)
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  members         ConversationMember[]
+  messages        Message[]
+  group           Group?
+}
+
+model ConversationMember {
+  id                String       @id @default(cuid())
+  conversationId    String
+  userId            String
+  joinedAt          DateTime     @default(now())
+  lastReadMessageId String?
+  conversation      Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user              User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([conversationId, userId])
+}
+
+model Message {
+  id               String               @id @default(cuid())
+  conversationId   String
+  senderId         String
+  type             MessageType
+  content          String
+  clientMessageId  String
+  attachmentId     String?
+  replyToMessageId String?
+  recalledAt       DateTime?
+  sequence         Int
+  createdAt        DateTime             @default(now())
+  conversation     Conversation         @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender           User                 @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  attachment       Attachment?          @relation(fields: [attachmentId], references: [id])
+  replyToMessage   Message?             @relation("ReplyToMessage", fields: [replyToMessageId], references: [id])
+  replies          Message[]            @relation("ReplyToMessage")
+  readReceipts     MessageReadReceipt[]
+
+  @@unique([conversationId, clientMessageId])
+  @@index([conversationId, sequence])
+}
+
+model MessageReadReceipt {
+  id        String   @id @default(cuid())
+  messageId String
+  userId    String
+  readAt    DateTime @default(now())
+  message   Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, userId])
+}
+
+model Group {
+  id             String        @id @default(cuid())
+  conversationId String        @unique
+  ownerId        String
+  name           String
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  conversation   Conversation  @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  owner          User          @relation("GroupOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  members        GroupMember[]
+}
+
+model GroupMember {
+  id        String   @id @default(cuid())
+  groupId   String
+  userId    String
+  role      String   @default("member")
+  createdAt DateTime @default(now())
+  group     Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, userId])
+}
+
+model Attachment {
+  id          String    @id @default(cuid())
+  fileName    String
+  mimeType    String
+  size        Int
+  storagePath String
+  publicUrl   String
+  createdAt   DateTime  @default(now())
+  messages    Message[]
+}

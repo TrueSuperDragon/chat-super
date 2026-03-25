@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings View 2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-black">
+  <div class="min-h-screen">
+    <div class="mx-auto grid min-h-screen w-full max-w-7xl gap-0 xl:grid-cols-[360px_minmax(0,1fr)]">
+      <aside class="border-b border-neutral-200 bg-neutral-50 p-6 xl:border-b-0 xl:border-r xl:p-8">
+        <div class="flex flex-col gap-8">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.24em] text-black">Settings</p>
+            <h1 class="mt-2 text-4xl font-semibold leading-[44px] text-black">账户控制台</h1>
+            <p class="mt-4 text-base leading-6 text-black">偏向工具型后台的布局，导航感更强，结构更像真正的产品设置中心。</p>
+          </div>
+
+          <div class="rounded-[24px] border border-neutral-200 bg-white p-6">
+            <div class="flex items-center gap-4">
+              <div class="flex h-16 w-16 items-center justify-center rounded-[20px] bg-black text-2xl font-semibold text-white">Z</div>
+              <div>
+                <p class="text-xl font-semibold leading-8 text-black">zhenZhen</p>
+                <p class="text-sm leading-6 text-black">@zhenzhen</p>
+              </div>
+            </div>
+            <div class="mt-6 grid gap-3">
+              <button class="flex min-h-12 items-center justify-between rounded-2xl bg-black px-4 text-left text-sm font-semibold text-white">
+                <span>基础资料</span>
+                <span>01</span>
+              </button>
+              <button class="flex min-h-12 items-center justify-between rounded-2xl border border-neutral-200 bg-white px-4 text-left text-sm font-semibold text-black">
+                <span>密码设置</span>
+                <span>02</span>
+              </button>
+              <button class="flex min-h-12 items-center justify-between rounded-2xl border border-neutral-200 bg-white px-4 text-left text-sm font-semibold text-black">
+                <span>登录信息</span>
+                <span>03</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid gap-4">
+            <div class="rounded-[24px] bg-black p-6">
+              <p class="text-xs uppercase tracking-[0.24em] text-white">Session</p>
+              <p class="mt-4 text-2xl font-semibold leading-8 text-white">JWT 已启用</p>
+              <p class="mt-4 text-sm leading-6 text-white">当前 Web 端会话状态稳定，适合作为设置页的辅助信息面板。</p>
+            </div>
+            <div class="rounded-[24px] border border-neutral-200 bg-white p-6">
+              <p class="text-xs uppercase tracking-[0.24em] text-black">Notes</p>
+              <p class="mt-4 text-sm leading-6 text-black">这种方案的优点是导航清楚，适合后续继续扩展通知、隐私、设备管理等模块。</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="bg-white p-6 md:p-8 xl:p-10">
+        <div class="grid gap-6">
+          <section class="rounded-[28px] border border-neutral-200 bg-white p-6 md:p-8">
+            <div class="flex flex-col gap-4 border-b border-neutral-200 pb-6 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.24em] text-black">Profile</p>
+                <h2 class="mt-2 text-[32px] font-semibold leading-10 text-black">基础资料</h2>
+              </div>
+              <p class="text-sm leading-6 text-black">表单区用更大留白和更直的分割线，风格更偏专业后台。</p>
+            </div>
+
+            <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_240px]">
+              <form class="grid gap-4 md:grid-cols-2">
+                <label class="flex flex-col gap-2 md:col-span-2">
+                  <span class="text-sm font-medium text-black">头像地址</span>
+                  <input class="h-12 rounded-2xl border border-neutral-300 px-4 text-base text-black outline-none focus:border-black" placeholder="https://example.com/avatar.png" />
+                </label>
+                <label class="flex flex-col gap-2">
+                  <span class="text-sm font-medium text-black">昵称</span>
+                  <input class="h-12 rounded-2xl border border-neutral-300 px-4 text-base text-black outline-none focus:border-black" value="zhenZhen" />
+                </label>
+                <label class="flex flex-col gap-2">
+                  <span class="text-sm font-medium text-black">用户名</span>
+                  <input class="h-12 rounded-2xl border border-neutral-200 bg-neutral-100 px-4 text-base text-black outline-none" value="@zhenzhen" readonly />
+                </label>
+                <div class="flex justify-end md:col-span-2">
+                  <button class="min-h-12 rounded-2xl bg-black px-6 text-sm font-semibold text-white">保存资料</button>
+                </div>
+              </form>
+
+              <div class="rounded-[24px] bg-neutral-100 p-5">
+                <p class="text-xs uppercase tracking-[0.16em] text-black">Preview</p>
+                <div class="mt-5 flex flex-col items-start gap-4">
+                  <div class="flex h-20 w-20 items-center justify-center rounded-[24px] bg-black text-[28px] font-semibold text-white">Z</div>
+                  <div>
+                    <p class="text-lg font-semibold text-black">zhenZhen</p>
+                    <p class="mt-1 text-sm leading-6 text-black">@zhenzhen</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="rounded-[28px] border border-neutral-200 bg-neutral-50 p-6 md:p-8">
+            <div class="flex flex-col gap-4 border-b border-neutral-200 pb-6 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.24em] text-black">Security</p>
+                <h2 class="mt-2 text-[32px] font-semibold leading-10 text-black">密码设置</h2>
+              </div>
+              <p class="text-sm leading-6 text-black">同样使用高可读的工具型布局，没有多余装饰。</p>
+            </div>
+
+            <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
+              <form class="grid gap-4">
+                <label class="flex flex-col gap-2">
+                  <span class="text-sm font-medium text-black">当前密码</span>
+                  <input class="h-12 rounded-2xl border border-neutral-300 bg-white px-4 text-base text-black outline-none focus:border-black" type="password" placeholder="请输入当前密码" />
+                </label>
+                <label class="flex flex-col gap-2">
+                  <span class="text-sm font-medium text-black">新密码</span>
+                  <input class="h-12 rounded-2xl border border-neutral-300 bg-white px-4 text-base text-black outline-none focus:border-black" type="password" placeholder="请输入新密码" />
+                </label>
+                <label class="flex flex-col gap-2">
+                  <span class="text-sm font-medium text-black">确认新密码</span>
+                  <input class="h-12 rounded-2xl border border-neutral-300 bg-white px-4 text-base text-black outline-none focus:border-black" type="password" placeholder="请再次输入新密码" />
+                </label>
+                <div class="flex justify-end">
+                  <button class="min-h-12 rounded-2xl bg-black px-6 text-sm font-semibold text-white">更新密码</button>
+                </div>
+              </form>
+
+              <div class="grid gap-4">
+                <div class="rounded-[24px] border border-neutral-200 bg-white p-5">
+                  <p class="text-xs uppercase tracking-[0.16em] text-black">Device</p>
+                  <p class="mt-4 text-lg font-semibold text-black">当前设备可信</p>
+                  <p class="mt-2 text-sm leading-6 text-black">最近登录时间 09:42，浏览器会话正常。</p>
+                </div>
+                <div class="rounded-[24px] border border-neutral-200 bg-white p-5">
+                  <p class="text-xs uppercase tracking-[0.16em] text-black">Rule</p>
+                  <p class="mt-4 text-sm leading-6 text-black">所有输入控件保持 48px 以上触摸高度，移动端依然易于点击。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

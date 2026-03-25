@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseChat Settings</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/common.css">
+</head>
+<body>
+  <div class="desktop-frame">
+    <div class="desktop-app is-two-pane">
+      <nav class="rail">
+        <div class="rail__brand">CR</div>
+        <button class="icon-btn"><i class="fa-regular fa-comment-dots"></i></button>
+        <button class="icon-btn"><i class="fa-regular fa-user-group"></i></button>
+        <button class="icon-btn"><i class="fa-regular fa-bookmark"></i></button>
+        <div class="rail__spacer"></div>
+        <button class="icon-btn is-active"><i class="fa-regular fa-gear"></i></button>
+        <img class="rail__avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="用户头像">
+      </nav>
+
+      <main class="main-panel" style="grid-column:2 / 3;">
+        <header class="main-panel__header">
+          <div class="heading" style="font-size:18px;">系统设置</div>
+          <div class="toolbar">
+            <button class="toolbar-btn"><i class="fa-regular fa-sliders"></i></button>
+          </div>
+        </header>
+        <section class="messages" style="padding:24px;">
+          <div class="message-col" style="gap:16px;">
+            <section class="section-block">
+              <div class="row-between">
+                <div>
+                  <div class="name">消息通知</div>
+                  <div class="meta">高优先级群聊实时提醒</div>
+                </div>
+                <div class="toggle is-on"></div>
+              </div>
+            </section>
+            <section class="section-block">
+              <div class="row-between">
+                <div>
+                  <div class="name">提示音量</div>
+                  <div class="meta">桌面提醒与新消息提示强度</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;"><span class="meta">80%</span><div class="slider"></div></div>
+              </div>
+            </section>
+            <section class="section-block">
+              <div class="row-between">
+                <div>
+                  <div class="name">深色模式</div>
+                  <div class="meta">保留为后续主题切换能力</div>
+                </div>
+                <div class="toggle"></div>
+              </div>
+            </section>
+            <section class="section-block">
+              <div class="row-between">
+                <div>
+                  <div class="name">语言设置</div>
+                  <div class="meta">当前使用简体中文</div>
+                </div>
+                <div class="meta">简体中文 <i class="fa-regular fa-angle-right"></i></div>
+              </div>
+            </section>
+            <section class="anchor-box">
+              <div class="name" style="margin-bottom:8px;">产品说明锚点</div>
+              <ul>
+                <li>页面目标：集中承载系统偏好与通知设置。</li>
+                <li>主要任务：开关通知、调整音量、查看语言选项。</li>
+                <li>关键入口：toggle、slider、语言选择。</li>
+                <li>关联实体：User 设置、通知偏好配置。</li>
+              </ul>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <aside class="profile-panel">
+        <div class="profile-panel__header"><div class="name">预览说明</div></div>
+        <div class="profile-panel__body">
+          <section class="about-box">该页视觉与右侧个人中心保持同一套轻边框和留白语言，用于研发对照“设置独立页”而非聊天主场景。</section>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
+

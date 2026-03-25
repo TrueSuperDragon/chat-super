@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseChat Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/common.css">
+</head>
+<body>
+  <div class="desktop-frame">
+    <div class="desktop-app is-two-pane">
+      <nav class="rail">
+        <div class="rail__brand">CR</div>
+        <button class="icon-btn"><i class="fa-regular fa-comment-dots"></i></button>
+        <button class="icon-btn"><i class="fa-regular fa-user-group"></i></button>
+        <button class="icon-btn"><i class="fa-regular fa-bookmark"></i></button>
+        <div class="rail__spacer"></div>
+        <button class="icon-btn"><i class="fa-regular fa-gear"></i></button>
+        <img class="rail__avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="用户头像">
+      </nav>
+      <main class="main-panel" style="grid-column:2 / 3;">
+        <header class="main-panel__header">
+          <div class="heading" style="font-size:18px;">个人资料</div>
+        </header>
+        <section class="messages" style="padding:24px;">
+          <section class="profile-top" style="background:#fff;border:1px solid var(--line);border-radius:22px;">
+            <div class="profile-top__avatar">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Alex Morgan">
+              <button class="camera-btn"><i class="fa-regular fa-camera"></i></button>
+            </div>
+            <div class="heading" style="font-size:22px;">Alex Morgan</div>
+            <div class="meta" style="margin-top:6px;">产品设计师</div>
+            <div style="margin-top:12px;"><span class="presence-pill"><span class="presence-pill__dot"></span>在线，工作中</span></div>
+          </section>
+          <div class="divider"></div>
+          <section class="section-block">
+            <h3 class="panel-title">关于</h3>
+            <div class="about-box">致力于设计简洁实用的用户界面。咖啡爱好者与机械键盘收藏家。</div>
+          </section>
+          <div class="divider"></div>
+          <section class="section-block">
+            <h3 class="panel-title">社区身份</h3>
+            <div class="setting-list">
+              <div class="setting-item"><div class="setting-item__left"><div class="setting-item__icon"><i class="fa-regular fa-bolt"></i></div><span>近 7 日互动值</span></div><div class="meta">146</div></div>
+              <div class="setting-item"><div class="setting-item__left"><div class="setting-item__icon"><i class="fa-regular fa-headphones"></i></div><span>偏好表达</span></div><div class="meta">语音 + 群聊</div></div>
+            </div>
+          </section>
+        </section>
+      </main>
+      <aside class="profile-panel">
+        <div class="profile-panel__header"><div class="name">产品说明锚点</div></div>
+        <div class="profile-panel__body">
+          <div class="anchor-box">
+            <ul>
+              <li>页面目标：突出社区成员的身份感与资料沉淀。</li>
+              <li>主要任务：查看资料、身份标签和互动偏好。</li>
+              <li>关键入口：头像编辑、身份统计、关于模块。</li>
+              <li>关联实体：User、Profile、社区身份标签。</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
