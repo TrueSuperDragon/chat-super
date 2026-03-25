@@ -1,0 +1,16 @@
+[Unit]
+Description=Chat Super Web (dev)
+After=network.target chat-server-dev.service
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/project/chat-super/apps/web
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/local/bin/pnpm dev
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
