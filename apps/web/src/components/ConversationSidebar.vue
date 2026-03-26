@@ -4,14 +4,14 @@
       <div>
         <h2 class="sidebar__title">消息</h2>
       </div>
-      <div class="sidebar__header-actions">
-        <button class="sidebar__icon-button" aria-label="筛选">
-          <span class="iconfont icon-setting"></span>
-        </button>
-        <button class="sidebar__icon-button" aria-label="新建">
-          +
-        </button>
-      </div>
+<!--      <div class="sidebar__header-actions">-->
+<!--        <button class="sidebar__icon-button" aria-label="筛选">-->
+<!--          <span class="iconfont icon-setting"></span>-->
+<!--        </button>-->
+<!--        <button class="sidebar__icon-button" aria-label="新建">-->
+<!--          +-->
+<!--        </button>-->
+<!--      </div>-->
     </div>
     <div class="sidebar__search-row">
       <div class="sidebar__search">
@@ -32,7 +32,7 @@
               'conversation-item--active': conversation.id === activeConversationId,
               'conversation-item--disabled': !interactive,
             }"
-            @click="handleSelect(conversation.id)"
+            @click="handleSelect(conversation)"
         >
           <div class="conversation-item__avatar-wrap">
             <img v-if="conversation.avatarUrl" :src="conversation.avatarUrl" class="conversation-item__avatar" alt=""/>
@@ -76,7 +76,7 @@
               'conversation-item--active': conversation.id === activeConversationId,
               'conversation-item--disabled': !interactive,
             }"
-            @click="handleSelect(conversation.id)"
+            @click="handleSelect(conversation)"
         >
           <div class="conversation-item__avatar-wrap">
             <img v-if="conversation.avatarUrl" :src="conversation.avatarUrl" class="conversation-item__avatar" alt=""/>
@@ -116,7 +116,7 @@ import {useSocketStore} from '@/stores/socket';
 
 const props = defineProps<{
   conversations: Conversation[];
-  activeConversationId: string;
+  activeConversation: Conversation | null;
   currentUserId: string;
   isConnected: boolean;
   reconnecting: boolean;
@@ -124,7 +124,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  select: [conversationId: string];
+  select: [conversation: Conversation];
 }>();
 
 const keyword = ref('');
@@ -155,6 +155,8 @@ const groupConversations = computed(() =>
     filteredConversations.value.filter((conversation) => conversation.type === 'GROUP'),
 );
 
+const activeConversationId = computed(() => props.activeConversation?.id ?? '');
+
 const getPeerUserId = (conversation: Conversation): string | null => {
   if (conversation.type !== 'DIRECT') {
     return null;
@@ -172,12 +174,12 @@ const isConversationOnline = (conversation: Conversation): boolean => {
   return onlineUserIds.value.includes(peerUserId);
 };
 
-const handleSelect = (conversationId: string): void => {
+const handleSelect = (conversation: Conversation): void => {
   if (!props.interactive) {
     return;
   }
 
-  emit('select', conversationId);
+  emit('select', conversation);
 };
 
 

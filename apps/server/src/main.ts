@@ -6,6 +6,7 @@ import { NestFactory } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
 import express from 'express';
 import { AppModule } from './app.module.js';
+import { getStaticUploadHeaders } from './modules/uploads/upload-policy.js';
 
 const resolveServerRoot = (): string => {
   const currentFilePath = fileURLToPath(import.meta.url);
@@ -42,7 +43,18 @@ const bootstrap = async (): Promise<void> => {
   const uploadDir = configService.get<string>('UPLOAD_DIR', 'uploads');
 
   app.use(cookieParser());
-  app.use('/uploads', express.static(resolveServerPath(uploadDir)));
+  app.use(
+    '/uploads',
+    express.static(resolveServerPath(uploadDir), {
+      index: false,
+      setHeaders: (response, absoluteFilePath) => {
+        const headers = getStaticUploadHeaders(absoluteFilePath);
+        Object.entries(headers).forEach(([headerName, headerValue]) => {
+          response.setHeader(headerName, headerValue);
+        });
+      },
+    }),
+  );
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,

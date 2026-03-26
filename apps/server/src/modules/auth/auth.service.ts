@@ -18,6 +18,7 @@ export interface AuthTokens {
 export interface AuthResponse extends AuthTokens {
     user: {
         id: string;
+        loginId: string;
         username: string;
         displayName: string;
         slogan: string | null;
@@ -37,18 +38,18 @@ export class AuthService {
     ) {
     }
 
-    public async login(username: string, password: string): Promise<AuthResponse> {
+    public async login(loginId: string, password: string): Promise<AuthResponse> {
         const user = await this.prismaService.user.findUnique({
-            where: {username},
+            where: {loginId},
         });
 
         if (!user) {
-            throw new UnauthorizedException('用户名或密码错误');
+            throw new UnauthorizedException('登录账号或密码错误');
         }
 
         const isPasswordValid = await argon2.verify(user.passwordHash, password);
         if (!isPasswordValid) {
-            throw new UnauthorizedException('用户名或密码错误');
+            throw new UnauthorizedException('登录账号或密码错误');
         }
 
         const tokens = await this.generateTokens({
@@ -60,6 +61,7 @@ export class AuthService {
             ...tokens,
             user: {
                 id: user.id,
+                loginId: user.loginId,
                 username: user.username,
                 displayName: user.displayName,
                 slogan: user.slogan,
@@ -86,11 +88,21 @@ export class AuthService {
             avatarUrl = (await this.uploadsService.savePublicFile(avatar)).publicUrl;
         }
 
+        const loginId = registerDto.loginId.trim();
+        const existingLoginId = await this.prismaService.user.findUnique({
+            where: {loginId},
+            select: {id: true},
+        });
+        if (existingLoginId) {
+            throw new BadRequestException('登录账号已被占用');
+        }
+
         const username = await this.generateUsername();
         const passwordHash = await argon2.hash(registerDto.password);
 
         const user = await this.prismaService.user.create({
             data: {
+                loginId,
                 username,
                 displayName: registerDto.displayName.trim(),
                 passwordHash,
@@ -109,6 +121,7 @@ export class AuthService {
             ...tokens,
             user: {
                 id: user.id,
+                loginId: user.loginId,
                 username: user.username,
                 displayName: user.displayName,
                 slogan: user.slogan,

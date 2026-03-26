@@ -22,4 +22,10 @@ describe('attachment utils', () => {
     expect(getAttachmentIconClass('application/zip', 'archive.zip')).toBe('icon-zip');
     expect(getAttachmentIconClass('application/octet-stream', 'script.js')).toBe('icon-js');
   });
+
+  it('does not treat html and svg as previewable text or images', () => {
+    expect(canPreviewAttachment('text/html', 'payload.html')).toBe(false);
+    expect(canPreviewAttachment('image/svg+xml', 'payload.svg')).toBe(false);
+    expect(getAttachmentKind('text/html', 'payload.html')).toBe('file');
+  });
 });

@@ -63,7 +63,7 @@ export class ContactsService {
         return contacts.map((contact) => ({
             id: contact.id,
             alias: contact.alias,
-            user: {...contact.target, joinTime: contact.createdAt},
+            user: {...contact.target, joinTime: contact.target.createdAt},
         }));
     }
 
@@ -118,7 +118,7 @@ export class ContactsService {
         return {
             id: updatedContact.id,
             alias: updatedContact.alias,
-            user: { ...updatedContact.target, joinTime: updatedContact.createdAt },
+            user: { ...updatedContact.target, joinTime: updatedContact.target.createdAt },
         };
     }
 }

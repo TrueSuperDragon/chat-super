@@ -1,5 +1,6 @@
 export interface UserProfile {
     id: string;
+    loginId?: string;
     username: string;
     displayName: string;
     slogan: string | null;

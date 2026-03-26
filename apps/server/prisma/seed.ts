@@ -12,13 +12,29 @@ const main = async (): Promise<void> => {
   const users = await Promise.all([
     prisma.user.upsert({
       where: { username: 'superDragon' },
-      update: {},
-      create: { username: 'superDragon', displayName: 'superDragon', slogan: 'be water my friend', passwordHash },
+      update: {
+        loginId: 'superDragon',
+      },
+      create: {
+        loginId: 'superDragon',
+        username: 'superDragon',
+        displayName: 'superDragon',
+        slogan: 'be water my friend',
+        passwordHash,
+      },
     }),
     prisma.user.upsert({
       where: { username: 'zhenZhen' },
-      update: {},
-      create: { username: 'zhenZhen', displayName: 'zhenZhen', slogan: '把普通日子过得闪闪发光', passwordHash },
+      update: {
+        loginId: 'zhenZhen',
+      },
+      create: {
+        loginId: 'zhenZhen',
+        username: 'zhenZhen',
+        displayName: 'zhenZhen',
+        slogan: '把普通日子过得闪闪发光',
+        passwordHash,
+      },
     }),
   ]);
 

@@ -8,6 +8,7 @@ import {
   WebSocketServer,
 } from '@nestjs/websockets';
 import { UsePipes, ValidationPipe } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { MessageType } from '@prisma/client';
 import type { Server, Socket } from 'socket.io';
 import { AuthService } from '../auth/auth.service.js';
@@ -36,12 +37,18 @@ export class RealtimeGateway implements OnGatewayConnection, OnGatewayDisconnect
   private readonly onlineUserSockets = new Map<string, Set<string>>();
 
   public constructor(
+    private readonly configService: ConfigService,
     private readonly authService: AuthService,
     private readonly conversationsService: ConversationsService,
     private readonly messagesService: MessagesService,
   ) {}
 
   public async handleConnection(client: AuthenticatedSocket): Promise<void> {
+    if (!this.isSocketOriginAllowed(client.handshake.headers.origin)) {
+      client.disconnect();
+      return;
+    }
+
     const token = this.extractToken(client);
     if (!token) {
       client.disconnect();
@@ -208,6 +215,24 @@ export class RealtimeGateway implements OnGatewayConnection, OnGatewayDisconnect
     }
 
     return null;
+  }
+
+  private isSocketOriginAllowed(originHeader?: string | string[]): boolean {
+    const configuredOrigin = this.configService.get<string>('CORS_ORIGIN', 'http://localhost:5173');
+    const allowedOrigins = configuredOrigin
+      .split(',')
+      .map((origin: string) => origin.trim())
+      .filter((origin: string) => origin.length > 0);
+    if (allowedOrigins.includes('*')) {
+      return true;
+    }
+
+    const origin = Array.isArray(originHeader) ? originHeader[0] : originHeader;
+    if (!origin) {
+      return true;
+    }
+
+    return allowedOrigins.includes(origin);
   }
 
   private markUserOnline(userId: string, socketId: string): boolean {

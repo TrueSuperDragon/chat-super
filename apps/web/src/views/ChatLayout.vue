@@ -39,7 +39,7 @@
       <ConversationSidebar
           v-if="activeTab !== 'contacts'"
           :conversations="conversationsStore.items"
-          :active-conversation-id="conversationsStore.activeConversationId"
+          :active-conversation="conversationsStore.activeConversation"
           :current-user-id="authStore.user?.id ?? ''"
           :is-connected="socketStore.isConnected"
           :reconnecting="socketStore.reconnecting"
@@ -116,8 +116,8 @@
                 <!--                <h4 style="line-height: 1;text-align: center;margin: 5px 0 0;">昵称：{{-->
                 <!--                    authStore.user?.displayName-->
                 <!--                  }}</h4>-->
-                <h4 style="line-height: 1;text-align: center;margin: 5px 0 0;font-size: 12px">
-                  {{ authStore.user?.username }}</h4>
+                <h4 class="detail-panel__account">
+                  {{ authStore.user?.loginId || authStore.user?.username }}</h4>
                 <span class="detail-panel__presence">
                   <span
                       class="detail-panel__presence-dot"
@@ -498,19 +498,21 @@ const detailPresenceClass = computed(() => {
 
 const isDarkTheme = computed(() => preferences.value.theme === DARK_THEME);
 
+const currentConversationId = computed<string>(() => conversationsStore.activeConversation?.id ?? '');
+
 const currentMessages = computed<Message[]>(() => {
-  if (!conversationsStore.activeConversationId) {
+  if (!currentConversationId.value) {
     return [];
   }
-  return messagesStore.getMessages(conversationsStore.activeConversationId);
+  return messagesStore.getMessages(currentConversationId.value);
 });
 
 const activeConversationHasMore = computed<boolean>(() => {
-  if (!conversationsStore.activeConversationId) {
+  if (!currentConversationId.value) {
     return false;
   }
 
-  return messagesStore.hasMore(conversationsStore.activeConversationId);
+  return messagesStore.hasMore(currentConversationId.value);
 });
 
 const selectedContact = computed<Contact | null>(() => {
@@ -716,6 +718,10 @@ const applyTheme = (theme: ThemeId): void => {
   document.documentElement.dataset.theme = theme;
 };
 
+const clearTheme = (): void => {
+  document.documentElement.removeAttribute('data-theme');
+};
+
 const setTheme = (theme: ThemeId): void => {
   preferences.value.theme = theme;
 };
@@ -779,26 +785,26 @@ const handleVisibilityChange = (): void => {
   void restoreSessionAndConnection();
 };
 
-const handleSelectConversation = async (conversationId: string): Promise<void> => {
-  conversationsStore.setActiveConversation(conversationId);
-  await messagesStore.fetchMessages(conversationId, {limit: 10});
+const handleSelectConversation = async (conversation: Conversation): Promise<void> => {
+  conversationsStore.setActiveConversation(conversation.id);
+  await messagesStore.fetchMessages(conversation.id, {limit: 10});
   messageListScrollToken.value += 1;
   const currentUserId = authStore.user?.id;
-  const latestIncomingMessage = currentUserId ? getLatestIncomingMessage(messagesStore.getMessages(conversationId), currentUserId) : null;
+  const latestIncomingMessage = currentUserId ? getLatestIncomingMessage(messagesStore.getMessages(conversation.id), currentUserId) : null;
   if (latestIncomingMessage) {
-    markRead(conversationId, latestIncomingMessage.id);
-    conversationsStore.markConversationRead(conversationId);
+    markRead(conversation.id, latestIncomingMessage.id);
+    conversationsStore.markConversationRead(conversation.id);
   }
-  const latestLoadedMessage = messagesStore.getMessages(conversationId).at(-1);
-  syncConversation(conversationId, latestLoadedMessage?.sequence);
+  const latestLoadedMessage = messagesStore.getMessages(conversation.id).at(-1);
+  syncConversation(conversation.id, latestLoadedMessage?.sequence);
 };
 
-const handleConversationSidebarSelect = async (conversationId: string): Promise<void> => {
+const handleConversationSidebarSelect = async (conversation: Conversation): Promise<void> => {
   if (activeTab.value !== 'chat') {
     return;
   }
 
-  await handleSelectConversation(conversationId);
+  await handleSelectConversation(conversation);
 };
 
 const uploadAttachment = async (file: File): Promise<Attachment> => {
@@ -825,6 +831,15 @@ const buildReplyPreview = (message: Pick<Message, 'id' | 'content' | 'sender' | 
     sender: message.sender,
     recalledAt: message.recalledAt,
   };
+};
+
+const createClientMessageId = (): string => {
+  // 前端只生成消息幂等键，真正的 conversationId / messageId 仍由后端创建。
+  if (typeof globalThis.crypto?.randomUUID === 'function') {
+    return globalThis.crypto.randomUUID();
+  }
+
+  return `client-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 };
 
 const appendOptimisticOutgoingMessage = (
@@ -876,7 +891,7 @@ const handleSendMessage = async (payload: { content: string; file: File | null }
     }
 
     if (attachment) {
-      attachmentClientMessageId = crypto.randomUUID();
+      attachmentClientMessageId = createClientMessageId();
       const attachmentMessageType = getMessageTypeFromAttachment(attachment);
       const attachmentMessageContent = attachment.fileName;
       appendOptimisticOutgoingMessage(conversation.id, currentUser, {
@@ -921,7 +936,7 @@ const handleSendMessage = async (payload: { content: string; file: File | null }
         return;
       }
 
-      textClientMessageId = crypto.randomUUID();
+      textClientMessageId = createClientMessageId();
       appendOptimisticOutgoingMessage(conversation.id, currentUser, {
         clientMessageId: textClientMessageId,
         type: 'TEXT',
@@ -952,7 +967,7 @@ const handleSendMessage = async (payload: { content: string; file: File | null }
       return;
     }
 
-    textClientMessageId = crypto.randomUUID();
+    textClientMessageId = createClientMessageId();
     appendOptimisticOutgoingMessage(conversation.id, currentUser, {
       clientMessageId: textClientMessageId,
       type: 'TEXT',
@@ -1000,7 +1015,7 @@ const handleRecallMessage = (messageId: string): void => {
 };
 
 const loadMoreMessages = async (): Promise<void> => {
-  const conversationId = conversationsStore.activeConversationId;
+  const conversationId = currentConversationId.value;
   const firstMessage = currentMessages.value[0];
   if (!conversationId || !firstMessage) {
     return;
@@ -1013,7 +1028,7 @@ const openDirectConversation = async (targetUserId: string): Promise<void> => {
   conversationsStore.upsertConversation(response.data);
   await contactsStore.fetchContacts();
   activeTab.value = 'chat';
-  await handleSelectConversation(response.data.id);
+  await handleSelectConversation(response.data);
 };
 
 const handleCreateGroupFromConversation = async (payload: { memberIds: string[]; name: string }): Promise<void> => {
@@ -1039,7 +1054,7 @@ const handleCreateGroupFromConversation = async (payload: { memberIds: string[];
 
   conversationsStore.upsertConversation(response.data);
   activeTab.value = 'chat';
-  await handleSelectConversation(response.data.id);
+  await handleSelectConversation(response.data);
 };
 
 const handleLogout = async (): Promise<void> => {
@@ -1091,8 +1106,8 @@ watch(
 
 onMounted(async () => {
   await bootstrap();
-  if (conversationsStore.activeConversationId) {
-    await handleSelectConversation(conversationsStore.activeConversationId);
+  if (conversationsStore.activeConversation) {
+    await handleSelectConversation(conversationsStore.activeConversation);
   }
 
   window.addEventListener('focus', handleWindowFocus);
@@ -1102,5 +1117,6 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   window.removeEventListener('focus', handleWindowFocus);
   document.removeEventListener('visibilitychange', handleVisibilityChange);
+  clearTheme();
 });
 </script>

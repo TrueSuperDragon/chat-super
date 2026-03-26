@@ -5,6 +5,34 @@ export interface PreviewableFile {
   size: number;
 }
 
+export const ACCEPTED_ATTACHMENT_FILE_TYPES = [
+  '.jpg',
+  '.jpeg',
+  '.png',
+  '.gif',
+  '.webp',
+  '.mp3',
+  '.wav',
+  '.ogg',
+  '.m4a',
+  '.mp4',
+  '.webm',
+  '.pdf',
+  '.docx',
+  '.xlsx',
+  '.txt',
+  '.md',
+  '.markdown',
+  '.json',
+  '.csv',
+  '.log',
+  '.zip',
+  '.rar',
+  '.7z',
+  '.gz',
+  '.tgz',
+].join(',');
+
 type AttachmentKind = 'image' | 'audio' | 'video' | 'pdf' | 'text' | 'docx' | 'excel' | 'archive' | 'document' | 'file';
 
 const textExtensions = new Set([
@@ -12,19 +40,6 @@ const textExtensions = new Set([
   'md',
   'markdown',
   'json',
-  'js',
-  'jsx',
-  'ts',
-  'tsx',
-  'vue',
-  'css',
-  'scss',
-  'sass',
-  'less',
-  'html',
-  'xml',
-  'yml',
-  'yaml',
   'csv',
   'log',
 ]);
@@ -33,6 +48,8 @@ const archiveExtensions = new Set(['zip', 'rar', '7z', 'tar', 'gz', 'tgz']);
 const docxExtensions = new Set(['docx']);
 const excelExtensions = new Set(['xls', 'xlsx']);
 const documentExtensions = new Set(['doc', 'ppt', 'pptx']);
+const unsafeMimeTypes = new Set(['text/html', 'image/svg+xml']);
+const unsafeExtensions = new Set(['html', 'htm', 'svg']);
 
 export const formatFileSize = (size: number): string => {
   if (size < 1024 * 1024) {
@@ -53,37 +70,42 @@ export const getFileExtension = (fileName: string): string => {
 
 export const getAttachmentKind = (mimeType: string, fileName: string): AttachmentKind => {
   const extension = getFileExtension(fileName);
+  const normalizedMimeType = mimeType.toLowerCase();
 
-  if (mimeType.startsWith('image/')) {
+  if (unsafeMimeTypes.has(normalizedMimeType) || unsafeExtensions.has(extension)) {
+    return 'file';
+  }
+
+  if (normalizedMimeType.startsWith('image/')) {
     return 'image';
   }
 
-  if (mimeType.startsWith('audio/')) {
+  if (normalizedMimeType.startsWith('audio/')) {
     return 'audio';
   }
 
-  if (mimeType.startsWith('video/')) {
+  if (normalizedMimeType.startsWith('video/')) {
     return 'video';
   }
 
-  if (mimeType === 'application/pdf' || extension === 'pdf') {
+  if (normalizedMimeType === 'application/pdf' || extension === 'pdf') {
     return 'pdf';
   }
 
-  if (mimeType.startsWith('text/') || mimeType.includes('json') || textExtensions.has(extension)) {
+  if (normalizedMimeType.startsWith('text/') || normalizedMimeType.includes('json') || textExtensions.has(extension)) {
     return 'text';
   }
 
   if (
-    mimeType === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
+    normalizedMimeType === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
     docxExtensions.has(extension)
   ) {
     return 'docx';
   }
 
   if (
-    mimeType === 'application/vnd.ms-excel' ||
-    mimeType === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' ||
+    normalizedMimeType === 'application/vnd.ms-excel' ||
+    normalizedMimeType === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' ||
     excelExtensions.has(extension)
   ) {
     return 'excel';

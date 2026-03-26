@@ -10,6 +10,7 @@ interface AuthTokensResponse {
 }
 
 interface RegisterPayload {
+    loginId: string;
     displayName: string;
     password: string;
     inviteCode: string;
@@ -93,7 +94,12 @@ export const useAuthStore = defineStore('auth', () => {
             const parsedState = JSON.parse(rawState) as PersistedAuthState;
             accessToken.value = parsedState.accessToken;
             refreshToken.value = parsedState.refreshToken;
-            user.value = parsedState.user;
+            user.value = parsedState.user
+                ? {
+                    ...parsedState.user,
+                    loginId: parsedState.user.loginId ?? parsedState.user.username,
+                }
+                : null;
             hasFreshProfile = false;
             scheduleTokenRefresh();
         } catch {
@@ -140,9 +146,9 @@ export const useAuthStore = defineStore('auth', () => {
         return refreshTokens();
     };
 
-    const login = async (username: string, password: string): Promise<void> => {
+    const login = async (loginId: string, password: string): Promise<void> => {
         const response = await apiClient.post<AuthTokensResponse>('/auth/login', {
-            username,
+            loginId,
             password,
         });
         setTokens(response.data);
@@ -182,6 +188,7 @@ export const useAuthStore = defineStore('auth', () => {
 
     const register = async (payload: RegisterPayload): Promise<void> => {
         const formData = new FormData();
+        formData.append('loginId', payload.loginId);
         formData.append('displayName', payload.displayName);
         formData.append('password', payload.password);
         formData.append('inviteCode', payload.inviteCode);

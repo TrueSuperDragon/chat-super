@@ -34,7 +34,7 @@
             </div>
             <div class="settings-summary-item">
               <span>账号</span>
-              <strong>{{ authStore.user?.username }}</strong>
+              <strong>{{ authStore.user?.loginId || authStore.user?.username }}</strong>
             </div>
             <div class="settings-summary-item">
               <span>加入时间</span>
@@ -186,7 +186,7 @@ import ImageCropperDialog from '@/components/ImageCropperDialog.vue';
 import type {UserProfile} from '@/types';
 
 interface ProfileFormState {
-  username: string;
+  loginId: string;
   displayName: string;
   slogan: string;
   avatarUrl: string;
@@ -199,7 +199,7 @@ const {disconnect} = useSocketConnection();
 const currentUser = authStore.user;
 
 const profileForm = ref<ProfileFormState>({
-  username: currentUser?.username ?? '',
+  loginId: currentUser?.loginId ?? currentUser?.username ?? '',
   displayName: currentUser?.displayName ?? '',
   slogan: currentUser?.slogan ?? '',
   avatarUrl: currentUser?.avatarUrl ?? '',
@@ -216,7 +216,7 @@ const cropSourceUrl = ref('');
 const cropSourceFileName = ref('avatar.png');
 
 const avatarFallback = computed(() => {
-  const source = profileForm.value.displayName || profileForm.value.username || '?';
+  const source = profileForm.value.displayName || profileForm.value.loginId || '?';
   return source.slice(0, 1).toUpperCase();
 });
 
@@ -344,7 +344,7 @@ onBeforeUnmount(() => {
 
 .settings-shell {
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
@@ -352,6 +352,7 @@ onBeforeUnmount(() => {
 .settings-sidebar,
 .settings-main {
   min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -365,8 +366,9 @@ onBeforeUnmount(() => {
   background: color-mix(in srgb, var(--bg-panel) 86%, white 14%);
   box-shadow: var(--shadow-soft);
   backdrop-filter: blur(10px);
-  min-width: 330px;
-
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .settings-profile-card {
@@ -488,6 +490,7 @@ onBeforeUnmount(() => {
   color: var(--text-main);
   font-size: 14px;
   word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .settings-main {
@@ -688,6 +691,8 @@ onBeforeUnmount(() => {
   color: var(--text-main);
   border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border) 80%);
   font-size: 12px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .settings-actions {
@@ -745,6 +750,16 @@ onBeforeUnmount(() => {
 .settings-disabled-card p {
   margin: 0;
   line-height: 1.7;
+}
+
+@media (max-width: 1180px) {
+  .settings-page {
+    padding: 18px;
+  }
+
+  .settings-shell {
+    gap: 16px;
+  }
 }
 
 @media (max-width: 960px) {

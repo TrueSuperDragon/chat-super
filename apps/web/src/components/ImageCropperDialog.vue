@@ -28,10 +28,10 @@
           >
             <span class="image-cropper__guide image-cropper__guide--horizontal"></span>
             <span class="image-cropper__guide image-cropper__guide--vertical"></span>
-            <span class="image-cropper__corner image-cropper__corner--tl"></span>
-            <span class="image-cropper__corner image-cropper__corner--tr"></span>
-            <span class="image-cropper__corner image-cropper__corner--bl"></span>
-            <span class="image-cropper__corner image-cropper__corner--br"></span>
+            <span class="image-cropper__corner image-cropper__corner--tl" @pointerdown.stop="startResizing('tl', $event)"></span>
+            <span class="image-cropper__corner image-cropper__corner--tr" @pointerdown.stop="startResizing('tr', $event)"></span>
+            <span class="image-cropper__corner image-cropper__corner--bl" @pointerdown.stop="startResizing('bl', $event)"></span>
+            <span class="image-cropper__corner image-cropper__corner--br" @pointerdown.stop="startResizing('br', $event)"></span>
           </div>
         </div>
       </div>
@@ -61,7 +61,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import { CircleCloseFilled, Loading, SuccessFilled } from '@element-plus/icons-vue';
 import type { CropRect } from '@/utils/image-crop';
 import { cropImageToFile } from '@/utils/image-crop';
@@ -80,6 +80,15 @@ interface DragState {
   startRectY: number;
 }
 
+type ResizeDirection = 'tl' | 'tr' | 'bl' | 'br';
+
+interface ResizeState extends DragState {
+  direction: ResizeDirection;
+  startRectSize: number;
+}
+
+const MIN_FRAME_SIZE = 120;
+
 const props = withDefaults(
   defineProps<{
     visible: boolean;
@@ -97,7 +106,7 @@ const props = withDefaults(
     eyebrow: '图片裁剪',
     description: '',
     outputSize: 256,
-    frameSize: 280,
+    frameSize: 240,
     stageSize: 450,
   },
 );
@@ -113,6 +122,10 @@ const cropStatus = ref<'idle' | 'processing' | 'ready' | 'error'>('idle');
 const cropTimer = ref<number | null>(null);
 const stagedFile = ref<File | null>(null);
 const stagedPreviewUrl = ref('');
+const viewportSize = ref({
+  width: typeof window === 'undefined' ? 1280 : window.innerWidth,
+  height: typeof window === 'undefined' ? 900 : window.innerHeight,
+});
 
 const cropRect = reactive<MutableCropRect>({
   x: 0,
@@ -121,10 +134,22 @@ const cropRect = reactive<MutableCropRect>({
 });
 
 const dragState = ref<DragState | null>(null);
+const resizeState = ref<ResizeState | null>(null);
+
+const effectiveStageSize = computed(() => {
+  const widthBound = Math.max(Math.min(viewportSize.value.width - 72, props.stageSize), 220);
+  const heightBound = Math.max(Math.min(viewportSize.value.height - 220, props.stageSize), 220);
+  return Math.min(props.stageSize, widthBound, heightBound);
+});
+
+const effectiveFrameSize = computed(() => {
+  const scaledFrameSize = Math.round((props.frameSize / props.stageSize) * effectiveStageSize.value);
+  return Math.min(Math.max(scaledFrameSize, MIN_FRAME_SIZE), effectiveStageSize.value - 48);
+});
 
 const stageStyle = computed(() => ({
-  width: `${props.stageSize}px`,
-  height: `${props.stageSize}px`,
+  width: `${effectiveStageSize.value}px`,
+  height: `${effectiveStageSize.value}px`,
 }));
 
 const cutFrameStyle = computed(() => ({
@@ -152,7 +177,7 @@ function clearStagedResult(): void {
 }
 
 function getCenteredPosition(): { x: number; y: number } {
-  const offset = (props.stageSize - cropRect.size) / 2;
+  const offset = (effectiveStageSize.value - cropRect.size) / 2;
   return { x: offset, y: offset };
 }
 
@@ -163,7 +188,7 @@ function resetCropRect(): void {
 }
 
 function clampPosition(nextX: number, nextY: number): { x: number; y: number } {
-  const max = props.stageSize - cropRect.size;
+  const max = effectiveStageSize.value - cropRect.size;
   return {
     x: Math.min(Math.max(nextX, 0), max),
     y: Math.min(Math.max(nextY, 0), max),
@@ -188,7 +213,75 @@ function startDragging(event: PointerEvent): void {
   };
 }
 
+function startResizing(direction: ResizeDirection, event: PointerEvent): void {
+  const target = event.currentTarget as HTMLSpanElement | null;
+  target?.setPointerCapture(event.pointerId);
+  if (cropTimer.value !== null) {
+    window.clearTimeout(cropTimer.value);
+    cropTimer.value = null;
+  }
+  clearStagedResult();
+  cropStatus.value = 'processing';
+  dragState.value = null;
+  resizeState.value = {
+    pointerId: event.pointerId,
+    direction,
+    startPointerX: event.clientX,
+    startPointerY: event.clientY,
+    startRectX: cropRect.x,
+    startRectY: cropRect.y,
+    startRectSize: cropRect.size,
+  };
+}
+
 function handlePointerMove(event: PointerEvent): void {
+  if (resizeState.value && resizeState.value.pointerId === event.pointerId) {
+    const deltaX = event.clientX - resizeState.value.startPointerX;
+    const deltaY = event.clientY - resizeState.value.startPointerY;
+    const { direction, startRectSize, startRectX, startRectY } = resizeState.value;
+
+    let sizeDelta = 0;
+    let maxSize = effectiveStageSize.value;
+
+    if (direction === 'br') {
+      sizeDelta = Math.max(deltaX, deltaY);
+      maxSize = Math.min(effectiveStageSize.value - startRectX, effectiveStageSize.value - startRectY);
+      cropRect.size = Math.min(Math.max(startRectSize + sizeDelta, MIN_FRAME_SIZE), maxSize);
+      return;
+    }
+
+    if (direction === 'tl') {
+      sizeDelta = Math.max(-deltaX, -deltaY);
+      const anchorX = startRectX + startRectSize;
+      const anchorY = startRectY + startRectSize;
+      maxSize = Math.min(anchorX, anchorY);
+      cropRect.size = Math.min(Math.max(startRectSize + sizeDelta, MIN_FRAME_SIZE), maxSize);
+      cropRect.x = anchorX - cropRect.size;
+      cropRect.y = anchorY - cropRect.size;
+      return;
+    }
+
+    if (direction === 'tr') {
+      sizeDelta = Math.max(deltaX, -deltaY);
+      const anchorX = startRectX;
+      const anchorY = startRectY + startRectSize;
+      maxSize = Math.min(effectiveStageSize.value - anchorX, anchorY);
+      cropRect.size = Math.min(Math.max(startRectSize + sizeDelta, MIN_FRAME_SIZE), maxSize);
+      cropRect.x = anchorX;
+      cropRect.y = anchorY - cropRect.size;
+      return;
+    }
+
+    sizeDelta = Math.max(-deltaX, deltaY);
+    const anchorX = startRectX + startRectSize;
+    const anchorY = startRectY;
+    maxSize = Math.min(anchorX, effectiveStageSize.value - anchorY);
+    cropRect.size = Math.min(Math.max(startRectSize + sizeDelta, MIN_FRAME_SIZE), maxSize);
+    cropRect.x = anchorX - cropRect.size;
+    cropRect.y = anchorY;
+    return;
+  }
+
   if (!dragState.value || dragState.value.pointerId !== event.pointerId) {
     return;
   }
@@ -201,6 +294,16 @@ function handlePointerMove(event: PointerEvent): void {
 }
 
 function stopDragging(event?: PointerEvent): void {
+  if (resizeState.value) {
+    if (event && resizeState.value.pointerId !== event.pointerId) {
+      return;
+    }
+
+    resizeState.value = null;
+    scheduleCrop();
+    return;
+  }
+
   if (!dragState.value) {
     return;
   }
@@ -238,8 +341,8 @@ async function createPreview(): Promise<void> {
       imageSrc: props.sourceUrl,
       fileName: props.fileName,
       cropRect: { ...cropRect },
-      stageWidth: props.stageSize,
-      stageHeight: props.stageSize,
+      stageWidth: effectiveStageSize.value,
+      stageHeight: effectiveStageSize.value,
       outputSize: props.outputSize,
     });
     stagedFile.value = file;
@@ -280,11 +383,31 @@ function handleCancel(): void {
   cropStatus.value = 'idle';
 }
 
+function updateViewportSize(): void {
+  if (typeof window === 'undefined') {
+    return;
+  }
+
+  viewportSize.value = {
+    width: window.innerWidth,
+    height: window.innerHeight,
+  };
+}
+
+onMounted(() => {
+  updateViewportSize();
+  window.addEventListener('resize', updateViewportSize);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', updateViewportSize);
+});
+
 watch(
-  () => [props.visible, props.frameSize] as const,
+  () => [props.visible, effectiveStageSize.value, effectiveFrameSize.value] as const,
   ([visible]) => {
     if (visible) {
-      cropRect.size = props.frameSize;
+      cropRect.size = effectiveFrameSize.value;
       resetCropRect();
       clearStagedResult();
       cropStatus.value = 'idle';
@@ -306,18 +429,22 @@ watch(
   z-index: 30;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: clamp(10px, 2vh, 24px);
   background: rgba(15, 23, 42, 0.45);
   backdrop-filter: blur(12px);
 }
 
 .image-cropper__dialog {
   width: min(620px, 100%);
-  height: min(680px, 100%);
-  padding: 24px;
+  max-height: min(700px, calc(100dvh - 20px));
+  padding: clamp(14px, 2vh, 24px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
   border-radius: 24px;
   background: var(--bg-panel);
   box-shadow: 0 24px 80px rgba(15, 23, 42, 0.25);
+  overflow: auto;
 }
 
 .image-cropper__header {
@@ -352,7 +479,8 @@ watch(
 .image-cropper__stage {
   display: grid;
   place-items: center;
-  padding: 24px 0 18px;
+  padding: 8px 0 4px;
+  min-height: 0;
 }
 
 .image-cropper__stage-shell {
@@ -420,6 +548,7 @@ watch(
   border-color: #fff;
   border-style: solid;
   border-width: 0;
+  touch-action: none;
 }
 
 .image-cropper__corner--tl {
@@ -428,6 +557,7 @@ watch(
   border-top-width: 3px;
   border-left-width: 3px;
   border-top-left-radius: 18px;
+  cursor: nwse-resize;
 }
 
 .image-cropper__corner--tr {
@@ -436,6 +566,7 @@ watch(
   border-top-width: 3px;
   border-right-width: 3px;
   border-top-right-radius: 18px;
+  cursor: nesw-resize;
 }
 
 .image-cropper__corner--bl {
@@ -444,6 +575,7 @@ watch(
   border-bottom-width: 3px;
   border-left-width: 3px;
   border-bottom-left-radius: 18px;
+  cursor: nesw-resize;
 }
 
 .image-cropper__corner--br {
@@ -452,6 +584,7 @@ watch(
   border-right-width: 3px;
   border-bottom-width: 3px;
   border-bottom-right-radius: 18px;
+  cursor: nwse-resize;
 }
 
 .image-cropper__status {
@@ -492,6 +625,7 @@ watch(
 .image-cropper__actions {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 4px;
 }
@@ -537,6 +671,58 @@ watch(
 @media (max-width: 720px) {
   .image-cropper__dialog {
     padding: 18px;
+  }
+}
+
+@media (max-height: 900px) {
+  .image-cropper__dialog {
+    max-height: calc(100dvh - 16px);
+    border-radius: 20px;
+    gap: 10px;
+  }
+
+  .image-cropper__header h3 {
+    font-size: 20px;
+  }
+
+  .image-cropper__description {
+    font-size: 12px;
+  }
+
+  .image-cropper__stage {
+    padding: 4px 0 0;
+  }
+}
+
+@media (max-height: 760px) {
+  .image-cropper {
+    padding: 8px;
+  }
+
+  .image-cropper__dialog {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .image-cropper__header {
+    gap: 10px;
+  }
+
+  .image-cropper__header h3 {
+    margin-top: 4px;
+    font-size: 18px;
+  }
+
+  .image-cropper__close {
+    width: 28px;
+    height: 28px;
+    font-size: 18px;
+  }
+
+  .image-cropper__action {
+    min-width: 84px;
+    height: 34px;
+    font-size: 12px;
   }
 }
 </style>

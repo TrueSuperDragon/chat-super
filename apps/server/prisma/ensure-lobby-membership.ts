@@ -1,6 +1,7 @@
 import { ConversationType, PrismaClient } from '@prisma/client';
 
 const DEFAULT_LOBBY_NAME = '大厅聊天室';
+const DEFAULT_LOBBY_AVATAR_URL = '/uploads/chatRoom.jpg';
 
 interface EnsureLobbyResult {
   addedCount: number;
@@ -33,6 +34,7 @@ export const ensureLobbyMembershipForAllUsers = async (
     },
     select: {
       id: true,
+      avatarUrl: true,
       group: {
         select: {
           id: true,
@@ -59,6 +61,7 @@ export const ensureLobbyMembershipForAllUsers = async (
       data: {
         type: ConversationType.GROUP,
         title: DEFAULT_LOBBY_NAME,
+        avatarUrl: DEFAULT_LOBBY_AVATAR_URL,
         members: {
           create: {
             userId: ownerUser.id,
@@ -94,6 +97,17 @@ export const ensureLobbyMembershipForAllUsers = async (
 
   if (!lobbyId || !lobbyGroupId) {
     throw new Error('大厅聊天室创建失败');
+  }
+
+  if (!existingLobby?.avatarUrl?.trim() && !created) {
+    await prisma.conversation.update({
+      where: {
+        id: lobbyId,
+      },
+      data: {
+        avatarUrl: DEFAULT_LOBBY_AVATAR_URL,
+      },
+    });
   }
 
   const [conversationMembers, groupMembers] = await Promise.all([

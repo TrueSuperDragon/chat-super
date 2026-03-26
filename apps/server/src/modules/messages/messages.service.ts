@@ -85,6 +85,7 @@ export class MessagesService {
     },
   ) {
     await this.conversationsService.ensureMembership(input.conversationId, userId);
+    await this.validateMessageRelations(input.conversationId, input.replyToMessageId);
 
     const existingMessage = await this.prismaService.message.findUnique({
       where: {
@@ -100,17 +101,16 @@ export class MessagesService {
       return this.mapMessage(existingMessage);
     }
 
-    const createdMessage = await this.prismaService.$transaction(async (tx) => {
-      const currentConversation = await tx.conversation.findUniqueOrThrow({
-        where: { id: input.conversationId },
-      });
-      const nextSequence = currentConversation.sequence + 1;
-
-      await tx.conversation.update({
+    const createdMessage = await this.prismaService.$transaction(async (transactionClient) => {
+      const updatedConversation = await transactionClient.conversation.update({
         where: { id: input.conversationId },
         data: {
-          sequence: nextSequence,
-          updatedAt: new Date(),
+          sequence: {
+            increment: 1,
+          },
+        },
+        select: {
+          sequence: true,
         },
       });
 
@@ -122,15 +122,15 @@ export class MessagesService {
         clientMessageId: input.clientMessageId,
         attachmentId: input.attachmentId ?? null,
         replyToMessageId: input.replyToMessageId ?? null,
-        sequence: nextSequence,
+        sequence: updatedConversation.sequence,
       };
 
-      const message = await tx.message.create({
+      const message = await transactionClient.message.create({
         data: messageCreateData,
         include: messageInclude,
       });
 
-      await tx.conversation.update({
+      await transactionClient.conversation.update({
         where: { id: input.conversationId },
         data: {
           latestMessageId: message.id,
@@ -175,6 +175,7 @@ export class MessagesService {
 
   public async markRead(userId: string, conversationId: string, messageId: string): Promise<void> {
     await this.conversationsService.ensureMembership(conversationId, userId);
+    await this.ensureMessageBelongsToConversation(messageId, conversationId);
 
     await this.prismaService.messageReadReceipt.upsert({
       where: {
@@ -193,6 +194,30 @@ export class MessagesService {
     });
 
     await this.conversationsService.markLastRead(conversationId, userId, messageId);
+  }
+
+  private async ensureMessageBelongsToConversation(messageId: string, conversationId: string): Promise<void> {
+    const message = await this.prismaService.message.findFirst({
+      where: {
+        id: messageId,
+        conversationId,
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (!message) {
+      throw new NotFoundException('消息不存在或不属于当前会话');
+    }
+  }
+
+  private async validateMessageRelations(conversationId: string, replyToMessageId?: string): Promise<void> {
+    if (!replyToMessageId) {
+      return;
+    }
+
+    await this.ensureMessageBelongsToConversation(replyToMessageId, conversationId);
   }
 
   private mapMessage(message: Prisma.MessageGetPayload<{ include: typeof messageInclude }>) {

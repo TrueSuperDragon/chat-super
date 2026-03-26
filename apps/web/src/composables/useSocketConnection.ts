@@ -4,6 +4,7 @@ import { useAuthStore } from '@/stores/auth';
 import { useConversationsStore } from '@/stores/conversations';
 import { useMessagesStore } from '@/stores/messages';
 import { useSocketStore } from '@/stores/socket';
+import { resolveSocketEndpoint } from '@/lib/runtime-url';
 import type { Message } from '@/types';
 
 let socket: Socket | null = null;
@@ -13,7 +14,7 @@ const pendingMessageTimeouts = new Map<string, number>();
 const pendingAckResolvers = new Map<string, { resolve: (messageId: string) => void; reject: (reason?: unknown) => void }>();
 
 const ACK_TIMEOUT_MS = 10_000;
-const resolveSocketUrl = (): string => import.meta.env.VITE_SOCKET_URL || window.location.origin;
+const resolveSocketUrl = (): string => resolveSocketEndpoint(import.meta.env.VITE_SOCKET_URL);
 
 const getPendingMessageKey = (conversationId: string, clientMessageId: string): string =>
   `${conversationId}:${clientMessageId}`;
@@ -81,7 +82,7 @@ export const useSocketConnection = () => {
     }
 
     socket = io(resolveSocketUrl(), {
-      transports: ['websocket'],
+      transports: ['polling', 'websocket'],
       reconnection: true,
       reconnectionAttempts: Infinity,
       reconnectionDelay: 1_000,

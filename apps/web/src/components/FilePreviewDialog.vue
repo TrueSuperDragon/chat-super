@@ -14,9 +14,6 @@
           </div>
 
           <div class="file-preview__actions">
-            <a class="file-preview__action file-preview__action--ghost" :href="file.url" target="_blank" rel="noreferrer">
-              新窗口打开
-            </a>
             <a class="file-preview__action" :href="file.url" :download="file.name">下载</a>
             <button class="file-preview__close" type="button" aria-label="关闭文件预览" @click="emit('close')">
               ×
@@ -70,7 +67,7 @@
           </div>
 
           <div v-else class="file-preview__placeholder">
-            当前类型暂不支持内嵌预览，请使用右上角按钮打开或下载。
+            当前类型暂不支持内嵌预览，请使用右上角按钮下载后查看。
           </div>
         </div>
       </section>
@@ -294,14 +291,14 @@ const handleMarkdownClick = async (event: MouseEvent): Promise<void> => {
   z-index: 1400;
   display: grid;
   place-items: center;
-  padding: 28px;
+  padding: clamp(12px, 2vh, 28px);
   background: rgba(8, 15, 26, 0.62);
   backdrop-filter: blur(16px);
 }
 
 .file-preview__panel {
   width: min(1080px, 100%);
-  max-height: min(88vh, 920px);
+  max-height: min(calc(100dvh - 24px), 920px);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   border: 1px solid color-mix(in srgb, var(--border) 76%, transparent);
@@ -393,12 +390,6 @@ const handleMarkdownClick = async (event: MouseEvent): Promise<void> => {
   font-weight: 600;
 }
 
-.file-preview__action--ghost {
-  border-color: var(--border);
-  background: var(--bg-panel);
-  color: var(--text-soft);
-}
-
 .file-preview__close {
   width: 38px;
   padding: 0;
@@ -406,7 +397,7 @@ const handleMarkdownClick = async (event: MouseEvent): Promise<void> => {
 }
 
 .file-preview__body {
-  min-height: 320px;
+  min-height: 0;
   overflow: auto;
   padding: 24px;
   background: color-mix(in srgb, var(--bg-soft) 76%, transparent);
@@ -425,13 +416,13 @@ const handleMarkdownClick = async (event: MouseEvent): Promise<void> => {
 
 .file-preview__image {
   display: block;
-  max-height: calc(88vh - 180px);
+  max-height: min(calc(100dvh - 200px), 720px);
   object-fit: contain;
 }
 
 .file-preview__video {
   display: block;
-  max-height: calc(88vh - 180px);
+  max-height: min(calc(100dvh - 200px), 720px);
 }
 
 .file-preview__player {
@@ -439,17 +430,19 @@ const handleMarkdownClick = async (event: MouseEvent): Promise<void> => {
 }
 
 .file-preview__office-wrap {
-  min-height: min(68vh, 760px);
+  min-height: min(52dvh, 560px);
+  max-height: min(calc(100dvh - 220px), 640px);
   overflow: auto;
 }
 
 .file-preview__office {
-  min-height: min(68vh, 760px);
+  min-height: min(52dvh, 560px);
   background: var(--bg-panel);
 }
 
 .file-preview__text-wrap {
-  min-height: min(68vh, 760px);
+  min-height: min(52dvh, 560px);
+  max-height: min(calc(100dvh - 220px), 640px);
   padding: 0;
   overflow: hidden;
 }
@@ -598,7 +591,7 @@ const handleMarkdownClick = async (event: MouseEvent): Promise<void> => {
 }
 
 .file-preview__placeholder {
-  min-height: min(52vh, 520px);
+  min-height: min(40dvh, 360px);
   display: grid;
   place-items: center;
   padding: 24px;
@@ -626,6 +619,55 @@ const handleMarkdownClick = async (event: MouseEvent): Promise<void> => {
   .file-preview__actions {
     justify-content: flex-end;
     flex-wrap: wrap;
+  }
+}
+
+@media (max-height: 900px) {
+  .file-preview {
+    padding: 10px;
+  }
+
+  .file-preview__panel {
+    max-height: calc(100dvh - 20px);
+    border-radius: 22px;
+  }
+
+  .file-preview__header {
+    padding: 14px 16px;
+  }
+
+  .file-preview__body {
+    padding: 16px;
+  }
+
+  .file-preview__image,
+  .file-preview__video {
+    max-height: min(calc(100dvh - 180px), 560px);
+  }
+
+  .file-preview__office-wrap,
+  .file-preview__office,
+  .file-preview__text-wrap {
+    min-height: min(46dvh, 420px);
+    max-height: min(calc(100dvh - 190px), 520px);
+  }
+}
+
+@media (max-height: 760px) {
+  .file-preview__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .file-preview__actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .file-preview__action,
+  .file-preview__close {
+    height: 34px;
+    font-size: 12px;
   }
 }
 </style>

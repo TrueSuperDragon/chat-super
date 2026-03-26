@@ -17,6 +17,10 @@ export const router = createRouter({
 });
 
 router.beforeEach((to) => {
+  if (to.name === 'login' && typeof document !== 'undefined') {
+    document.documentElement.removeAttribute('data-theme');
+  }
+
   const authStore = useAuthStore();
   if (to.meta.requiresAuth && !authStore.accessToken) {
     return { name: 'login' };

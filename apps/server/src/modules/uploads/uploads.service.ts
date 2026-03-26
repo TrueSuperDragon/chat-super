@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { SavedFile } from './interfaces/saved-file.interface.js';
 import type { UploadedFile } from './interfaces/uploaded-file.interface.js';
-import { decodeUploadFileName } from './utils/decode-upload-filename.js';
+import { resolveUploadPolicy } from './upload-policy.js';
 
 const resolveServerRoot = (): string => {
   const currentFilePath = fileURLToPath(import.meta.url);
@@ -65,16 +65,15 @@ export class UploadsService {
     const absoluteUploadDir = this.resolveUploadDir(uploadDir);
     await mkdir(absoluteUploadDir, { recursive: true });
 
-    const originalFileName = decodeUploadFileName(file.originalname);
-    const extension = path.extname(originalFileName);
-    const fileName = `${randomUUID()}${extension}`;
+    const uploadPolicy = resolveUploadPolicy(file);
+    const fileName = `${randomUUID()}${uploadPolicy.storageExtension}`;
     const targetPath = path.join(absoluteUploadDir, fileName);
 
     await writeFile(targetPath, file.buffer);
 
     return {
-      fileName: originalFileName,
-      mimeType: file.mimetype,
+      fileName: uploadPolicy.fileName,
+      mimeType: uploadPolicy.mimeType,
       size: file.size,
       storagePath: targetPath,
       publicUrl: `/uploads/${fileName}`,

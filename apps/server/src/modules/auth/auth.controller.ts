@@ -1,4 +1,4 @@
-import { Body, Controller, Post, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Post, UploadedFile, UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './dto/login.dto.js';
@@ -12,7 +12,12 @@ export class AuthController {
 
   @Post('login')
   public login(@Body() loginDto: LoginDto) {
-    return this.authService.login(loginDto.username, loginDto.password);
+    const loginId = loginDto.loginId?.trim() || loginDto.username?.trim();
+    if (!loginId) {
+      throw new BadRequestException('请输入登录账号');
+    }
+
+    return this.authService.login(loginId, loginDto.password);
   }
 
   @Post('register')

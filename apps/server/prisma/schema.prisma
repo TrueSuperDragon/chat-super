@@ -20,6 +20,7 @@ enum MessageType {
 
 model User {
   id             String               @id @default(cuid())
+  loginId        String               @unique
   username       String               @unique
   displayName    String
   slogan         String?
@@ -53,6 +54,7 @@ model Conversation {
   type            ConversationType
   title           String?
   avatarUrl       String?
+  directKey       String?              @unique
   latestMessageId String?
   sequence        Int                  @default(0)
   createdAt       DateTime             @default(now())
@@ -94,7 +96,7 @@ model Message {
   readReceipts     MessageReadReceipt[]
 
   @@unique([conversationId, clientMessageId])
-  @@index([conversationId, sequence])
+  @@unique([conversationId, sequence])
 }
 
 model MessageReadReceipt {

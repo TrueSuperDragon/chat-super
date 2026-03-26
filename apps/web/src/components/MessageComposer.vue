@@ -4,13 +4,14 @@
         ref="fileInputRef"
         class="composer__hidden-input"
         type="file"
+        :accept="acceptedAttachmentFileTypes"
         @change="handleFileChange($event, 'file')"
     />
     <input
         ref="imageInputRef"
         class="composer__hidden-input"
         type="file"
-        accept="image/*"
+        accept="image/jpeg,image/png,image/gif,image/webp"
         @change="handleFileChange($event, 'image')"
     />
 
@@ -126,6 +127,7 @@ import {computed, nextTick, onBeforeUnmount, onMounted, ref} from 'vue';
 import FilePreviewDialog from '@/components/FilePreviewDialog.vue';
 import type {Message} from '@/types';
 import {
+  ACCEPTED_ATTACHMENT_FILE_TYPES,
   canPreviewAttachment,
   getAttachmentIconClass,
   getAttachmentPrimaryAction,
@@ -169,6 +171,7 @@ const attachmentObjectUrl = ref('');
 const showEmojiPanel = ref(false);
 const isAttachmentPreviewOpen = ref(false);
 const captureMessage = ref('');
+const acceptedAttachmentFileTypes = ACCEPTED_ATTACHMENT_FILE_TYPES;
 
 const isImageAttachment = computed(() => Boolean(pendingAttachment.value?.type.startsWith('image/')));
 const attachmentPreviewUrl = computed(() => (isImageAttachment.value ? attachmentObjectUrl.value : ''));

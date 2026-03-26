@@ -105,8 +105,6 @@
                               class="message-file-card__action message-file-card__action--ghost"
                               :href="message.attachment.publicUrl"
                               :download="message.attachment.fileName"
-                              target="_blank"
-                              rel="noreferrer"
                           >
                             下载
                           </a>

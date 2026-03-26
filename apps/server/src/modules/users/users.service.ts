@@ -7,12 +7,15 @@ import {UpdateCurrentUserDto} from './dto/update-current-user.dto.js';
 
 const currentUserSelect = {
     id: true,
+    loginId: true,
     username: true,
     displayName: true,
     slogan: true,
     avatarUrl: true,
     createdAt: true,
 } satisfies Prisma.UserSelect;
+
+type CurrentUserPayload = Prisma.UserGetPayload<{ select: typeof currentUserSelect }>;
 
 @Injectable()
 export class UsersService {
@@ -27,14 +30,8 @@ export class UsersService {
             where: {id: userId},
             select: currentUserSelect,
         });
-        return {
-            avatarUrl: dtoUser?.avatarUrl,
-            joinTime: dtoUser?.createdAt.toISOString(),
-            displayName: dtoUser?.displayName,
-            slogan: dtoUser?.slogan ?? null,
-            id: dtoUser?.id,
-            username: dtoUser?.username,
-        }
+
+        return dtoUser ? this.mapCurrentUser(dtoUser) : null;
     }
 
     public async updateCurrentUser(userId: string, dto: UpdateCurrentUserDto, avatar?: UploadedFile) {
@@ -58,7 +55,7 @@ export class UsersService {
             avatarUrl = (await this.uploadsService.savePublicFile(avatar)).publicUrl;
         }
 
-        return this.prismaService.user.update({
+        const updatedUser = await this.prismaService.user.update({
             where: {id: userId},
             data: {
                 displayName: nextDisplayName,
@@ -67,5 +64,19 @@ export class UsersService {
             },
             select: currentUserSelect,
         });
+
+        return this.mapCurrentUser(updatedUser);
+    }
+
+    private mapCurrentUser(user: CurrentUserPayload) {
+        return {
+            id: user.id,
+            loginId: user.loginId,
+            username: user.username,
+            displayName: user.displayName,
+            slogan: user.slogan ?? null,
+            avatarUrl: user.avatarUrl,
+            joinTime: user.createdAt.toISOString(),
+        };
     }
 }
