@@ -1,2 +1,1 @@
--- DropIndex
-DROP INDEX "Message_conversationId_sequence_idx";
+-- No-op: merged into MySQL baseline migration.

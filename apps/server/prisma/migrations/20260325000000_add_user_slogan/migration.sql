@@ -1,2 +1,1 @@
-ALTER TABLE "User"
-ADD COLUMN "slogan" TEXT;
+-- No-op: merged into MySQL baseline migration.

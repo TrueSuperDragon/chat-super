@@ -26,7 +26,8 @@ cp .env.production.example .env.production
 
 至少要改这些值：
 
-- `POSTGRES_PASSWORD`
+- `MYSQL_PASSWORD`
+- `MYSQL_ROOT_PASSWORD`
 - `JWT_ACCESS_SECRET`
 - `JWT_REFRESH_SECRET`
 - `CORS_ORIGIN`
@@ -52,7 +53,7 @@ pnpm deploy:up
 
 - 构建前端镜像
 - 构建后端镜像
-- 启动 PostgreSQL
+- 启动 MySQL
 - 执行 Prisma 生产迁移
 - 启动 NestJS 服务
 - 启动 Nginx 并提供前端静态页面
@@ -103,10 +104,10 @@ pnpm deploy:up
 
 以下数据会持久化：
 
-- PostgreSQL 数据：`postgres_data`
+- MySQL 数据：`mysql_data`
 - 上传文件：`uploads_data`
 
 ## 8. 说明
 
 - 前端生产环境默认使用同域名部署，不再默认直连 `localhost:3000`
-- 当前生产部署只依赖 PostgreSQL，仓库里的开发版 `docker-compose.yml` 中 `redis` 和 `minio` 不参与这套生产部署
+- 当前生产部署只依赖 MySQL，仓库里的开发版 `docker-compose.yml` 中 `redis` 和 `minio` 不参与这套生产部署

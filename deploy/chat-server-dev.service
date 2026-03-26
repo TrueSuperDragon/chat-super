@@ -1,6 +1,6 @@
 [Unit]
 Description=Chat Super Server (dev)
-After=network.target postgresql.service
+After=network.target mysql.service mariadb.service mysqld.service
 Wants=network.target
 
 [Service]
