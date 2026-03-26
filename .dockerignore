@@ -1,0 +1,16 @@
+.git
+.idea
+.superdesign
+node_modules
+dist
+coverage
+*.log
+.env
+.env.*
+!.env.example
+!.env.production.example
+apps/server/uploads
+apps/server/dist
+apps/web/dist
+prototype
+generated-page.html

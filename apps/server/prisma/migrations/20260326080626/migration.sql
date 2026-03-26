@@ -1,0 +1,1 @@
+-- No-op: merged into MySQL baseline migration.

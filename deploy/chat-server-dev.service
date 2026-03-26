@@ -1,0 +1,16 @@
+[Unit]
+Description=Chat Super Server (dev)
+After=network.target mysql.service mariadb.service mysqld.service
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/project/chat-super/apps/server
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/local/bin/pnpm dev
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

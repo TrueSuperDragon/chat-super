@@ -1,0 +1,17 @@
+node_modules
+dist
+.turbo
+.env
+.env.*
+!.env.example
+coverage
+apps/server/uploads
+apps/web/dist
+apps/server/prisma/dev.db
+*.log
+.idea/
+prototype
+docs
+.dockerignore
+docker-compose.prod.yml
+docker-compose.yml

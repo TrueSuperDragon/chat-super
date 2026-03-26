@@ -1,0 +1,17 @@
+{
+  "name": "chat-im-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.30.3",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "deploy:build": "docker compose --env-file .env.production -f docker-compose.prod.yml build",
+    "deploy:up": "docker compose --env-file .env.production -f docker-compose.prod.yml up -d",
+    "deploy:down": "docker compose --env-file .env.production -f docker-compose.prod.yml down",
+    "deploy:logs": "docker compose --env-file .env.production -f docker-compose.prod.yml logs -f"
+  }
+}
